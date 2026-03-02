@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Seoul — A Local's Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F4F0EA;
+  --bg-warm: #EDE8E0;
+  --ink: #1A1612;
+  --muted: #7A6F64;
+  --muted-light: #9E9488;
+  --rule: #D8D0C6;
+  --rule-light: #E6DED4;
+  --tag-cafe: #E8D5C4;
+  --tag-food: #D4E8D0;
+  --tag-shop: #D0D8E8;
+  --tag-book: #E8D0D8;
+  --tag-nature: #D8E8D0;
+  --accent: #C84B2F;
+  --accent-hover: #B03E26;
+  --accent-soft: rgba(200, 75, 47, 0.08);
+  --font-body: 'Inter', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-kr: 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif;
+  --shadow-sm: 0 1px 3px rgba(26, 22, 18, 0.04);
+  --shadow-md: 0 4px 12px rgba(26, 22, 18, 0.06);
+  --radius: 6px;
+  --transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  word-break: keep-all;
+  max-width: 520px;
+  margin: 0 auto;
+  min-height: 100vh;
+  position: relative;
+}
+
+/* subtle page border on wider screens */
+@media (min-width: 540px) {
+  body {
+    box-shadow: -1px 0 0 var(--rule), 1px 0 0 var(--rule);
+  }
+}
+
+/* ————— HEADER ————— */
+header {
+  padding: 48px 28px 32px;
+  border-bottom: 1px solid var(--rule);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+header::before {
+  content: '\C11C\C6B8';
+  position: absolute;
+  top: -12px;
+  right: -10px;
+  font-family: var(--font-kr);
+  font-size: 120px;
+  font-weight: 300;
+  color: var(--rule-light);
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+  letter-spacing: -0.04em;
+  opacity: 0.7;
+}
+
+.home-btn {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0.8;
+  transition: opacity var(--transition), transform var(--transition);
+  margin-top: 2px;
+  text-decoration: none;
+}
+.home-btn:hover { opacity: 1; transform: scale(1.05); }
+.home-btn:active { opacity: 0.5; transform: scale(0.95); }
+.home-btn svg { width: 36px; height: 36px; }
+
+.header-text { position: relative; z-index: 1; }
+
+.header-label {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+header h1 {
+  font-family: var(--font-body);
+  font-size: 32px;
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+  font-weight: 600;
+}
+
+header h1 em {
+  font-style: normal;
+  color: var(--accent);
+  position: relative;
+}
+
+header h1 em::after {
+  content: '';
+  position: absolute;
+  bottom: 2px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--accent);
+  opacity: 0.2;
+  border-radius: 1px;
+}
+
+.header-sub {
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--muted);
+  max-width: 260px;
+  letter-spacing: 0.01em;
+  line-height: 1.5;
+}
+
+/* ————— NAV TABS ————— */
+.nav-scroll {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--bg);
+  border-bottom: 1px solid var(--rule);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  background: rgba(244, 240, 234, 0.92);
+}
+.nav-scroll::-webkit-scrollbar { display: none; }
+
+.nav-inner {
+  display: flex;
+  gap: 0;
+  padding: 0 24px;
+  width: max-content;
+}
+
+.nav-btn {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  color: var(--muted);
+  background: none;
+  border: none;
+  padding: 16px 14px;
+  cursor: pointer;
+  white-space: nowrap;
+  position: relative;
+  transition: color var(--transition);
+}
+.nav-btn:hover { color: var(--ink); }
+.nav-btn.active {
+  color: var(--ink);
+  font-weight: 500;
+}
+.nav-btn.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 14px;
+  right: 14px;
+  height: 2px;
+  background: var(--accent);
+  border-radius: 1px 1px 0 0;
+  animation: tabSlide 0.25s ease;
+}
+
+@keyframes tabSlide {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* ————— SECTIONS ————— */
+.section {
+  display: none;
+  padding: 0 0 100px;
+}
+.section.active {
+  display: block;
+  animation: fadeIn 0.35s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ————— AREA HEADER ————— */
+.area-header {
+  padding: 28px 28px 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.area-emoji {
+  font-size: 18px;
+  line-height: 1;
+}
+
+.area-header h2 {
+  font-family: var(--font-body);
+  font-size: 20px;
+  letter-spacing: -0.02em;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+/* ————— CATEGORY LABEL ————— */
+.cat-label {
+  padding: 22px 28px 8px;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted-light);
+}
+
+/* ————— SPOT CARD ————— */
+.spot {
+  padding: 18px 28px;
+  border-bottom: 1px solid var(--rule-light);
+  position: relative;
+  transition: background var(--transition);
+}
+.spot:hover { background: var(--accent-soft); }
+
+.spot-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 5px;
+}
+
+.spot-name {
+  font-family: var(--font-body);
+  font-size: 16px;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.spot-rating {
+  font-size: 11px;
+  color: var(--accent);
+  white-space: nowrap;
+  padding-top: 3px;
+  flex-shrink: 0;
+  font-weight: 500;
+}
+
+.spot-desc {
+  font-size: 13.5px;
+  color: var(--muted);
+  line-height: 1.7;
+  margin-bottom: 12px;
+  letter-spacing: 0.005em;
+  font-weight: 300;
+}
+
+.spot-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.tag {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  padding: 3px 10px;
+  border-radius: 3px;
+  text-transform: uppercase;
+}
+.tag-cafe { background: var(--tag-cafe); color: #7A5A3A; }
+.tag-food { background: var(--tag-food); color: #3A6A3A; }
+.tag-shop { background: var(--tag-shop); color: #3A4A6A; }
+.tag-book { background: var(--tag-book); color: #6A3A4A; }
+.tag-nature { background: var(--tag-nature); color: #3A5A3A; }
+
+.spot-hours {
+  font-size: 11px;
+  color: var(--muted-light);
+  letter-spacing: 0.015em;
+  font-weight: 400;
+}
+
+.spot-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  text-decoration: none;
+  border: 1px solid var(--accent);
+  padding: 5px 12px;
+  border-radius: var(--radius);
+  margin-top: 12px;
+  transition: all var(--transition);
+}
+.spot-link:hover {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: var(--shadow-sm);
+  transform: translateY(-1px);
+}
+.spot-link:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+/* ————— TIPS BOX ————— */
+.tips-box {
+  margin: 28px;
+  padding: 24px;
+  background: var(--ink);
+  color: var(--bg);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-md);
+}
+
+.tips-box h3 {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  color: var(--accent);
+}
+
+.tips-box ul { list-style: none; }
+
+.tips-box li {
+  font-size: 13px;
+  font-weight: 300;
+  line-height: 1.7;
+  padding: 8px 0 8px 18px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  position: relative;
+  letter-spacing: 0.01em;
+}
+.tips-box li::before {
+  content: '\2192';
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  font-size: 12px;
+  line-height: 1.7;
+}
+.tips-box li:last-child { border-bottom: none; }
+
+/* ————— FOOTER ————— */
+footer {
+  text-align: center;
+  padding: 32px 28px;
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  color: var(--muted-light);
+  border-top: 1px solid var(--rule);
+}
+
+footer a {
+  color: var(--muted);
+  text-decoration: none;
+  transition: color var(--transition);
+}
+footer a:hover { color: var(--accent); }
+
+/* ————— SCROLL-REVEAL ————— */
+.spot, .tips-box {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.spot.visible, .tips-box.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* stagger animation delay for spots */
+.spot:nth-child(2) { transition-delay: 0.03s; }
+.spot:nth-child(3) { transition-delay: 0.06s; }
+.spot:nth-child(4) { transition-delay: 0.09s; }
+.spot:nth-child(5) { transition-delay: 0.12s; }
+.spot:nth-child(6) { transition-delay: 0.15s; }
+.spot:nth-child(7) { transition-delay: 0.18s; }
+.spot:nth-child(8) { transition-delay: 0.21s; }
+.spot:nth-child(9) { transition-delay: 0.24s; }
+
+/* ————— BACK TO TOP ————— */
+.back-to-top {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--bg);
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity var(--transition), transform var(--transition), background var(--transition);
+  pointer-events: none;
+  box-shadow: var(--shadow-md);
+  z-index: 50;
+}
+.back-to-top.show {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+.back-to-top:hover {
+  background: var(--accent);
+}
+
+/* ————— SELECTION COLOR ————— */
+::selection {
+  background: rgba(200, 75, 47, 0.15);
+  color: var(--ink);
+}
+
+/* ————— SPLASH SCREEN ————— */
+.splash {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--bg);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 20px;
+}
+.splash.fade-out {
+  animation: splashFadeOut 0.7s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+@keyframes splashFadeOut {
+  0% { opacity: 1; }
+  100% { opacity: 0; pointer-events: none; visibility: hidden; }
+}
+
+.splash-logo {
+  width: 120px;
+  height: 120px;
+  opacity: 0;
+  transform: scale(0.88);
+  animation: splashLogoIn 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards;
+}
+.splash-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+@keyframes splashLogoIn {
+  0% { opacity: 0; transform: scale(0.88); }
+  60% { opacity: 1; transform: scale(1.02); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+.splash-text {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--muted);
+  opacity: 0;
+  animation: splashTextIn 0.6s ease 0.7s forwards;
+}
+@keyframes splashTextIn {
+  0% { opacity: 0; transform: translateY(6px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* Hide main content until splash is done */
+.app-content {
+  opacity: 0;
+  transition: opacity 0.5s ease 0.15s;
+}
+.app-content.revealed {
+  opacity: 1;
+}
+</style>
+</head>
+<body>
+
+<!-- Splash Screen -->
+<div class="splash" id="splash">
+  <div class="splash-logo">
+    <img src="openboek-logo.svg" alt="openboek">
+  </div>
+  <div class="splash-text">openboek</div>
+</div>
+
+<div class="app-content" id="appContent">
+<header>
+  <a class="home-btn" href="#" onclick="showHome(event)" title="Home">
+    <svg viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="18" cy="18" r="16" fill="none" stroke="var(--ink)" stroke-width="1.5" opacity="0.25"/>
+      <text x="18" y="21" text-anchor="middle" font-family="var(--font-kr)" font-size="12" font-weight="400" fill="var(--ink)" opacity="0.7">S</text>
+    </svg>
+  </a>
+  <div class="header-text">
+    <div class="header-label">Curated &middot; Seoul</div>
+    <h1>A Local's<br><em>Guide</em></h1>
+    <p class="header-sub">Cafes, food, shops &amp; day trips&thinsp;&mdash;&thinsp;the non-tourist version.</p>
+  </div>
+</header>
+
+<nav class="nav-scroll">
+  <div class="nav-inner">
+    <button class="nav-btn active" onclick="show('seongsu')">Seongsu</button>
+    <button class="nav-btn" onclick="show('hannam')">Hannam</button>
+    <button class="nav-btn" onclick="show('bukchon')">Bukchon</button>
+    <button class="nav-btn" onclick="show('hongdae')">Hongdae</button>
+    <button class="nav-btn" onclick="show('daytrips')">Day Trips</button>
+  </div>
+</nav>
+
+<!-- ===================== SEONGSU ===================== -->
+<section class="section active" id="seongsu">
+  <div class="area-header">
+    <span class="area-emoji">&#9749;</span>
+    <h2>Seongsu / Euljiro</h2>
+  </div>
+
+  <div class="cat-label">Cafes</div>
+
+  <div class="spot">
+    <div class="spot-top">
+      <div class="spot-name">T Coffee</div>
+      <div class="spot-rating">5.0</div>
+    </div>
+    <p class="spot-desc">Specialty coffee bar in the B1F of a Seongsu building &mdash; right next to Pizza Slice Seoul, with thisisneverthat and Khakis upstairs. The perfect starting point for a Seongsu afternoon.</p>
+    <div class="spot-meta">
+      <span class="tag tag-cafe">Cafe</span>
+      <span class="spot-hours">Mon&ndash;Fri 9&ndash;8pm &middot; Sat&ndash;Sun 11&ndash;8pm</span>
+    </div>
+    <a class="spot-link" href="https://map.naver.com/v5/search/T%20coffee%20%EC%84%B1%EC%88%98" target="_blank" rel="noopener">Naver Maps &#8599;</a>
+  </div>
+
+  <div class="spot">
+    <div class="spot-top">
+      <div class="spot-name">LowKey Seongsu</div>
+      <div class="spot-rating">4.6</div>
+    </div>
+    <p class="spot-desc">Quiet, clean specialty coffee bar with generous seating including a basement level.</p>
+    <div class="spot-meta">
+      <span class="tag tag-cafe">Cafe</span>
+      <span class="spot-hours">Daily 10am&ndash;8pm</span>
+    </div>
+    <a class="spot-link" href="https://map.naver.com/v5/search/LowKey%20%EC%84%B1%EC%88%98" target="_blank" rel="noopener">Naver Maps &#8599;</a>
+  </div>
+
+  <div class="spot">
+    <div class="spot-top">
+      <div class="spot-name">bohumil</div>
+      <div class="spot-rating">4.5</div>
+    </div>
+    <p class="spot-desc">Standing-only specialty coffee bar &mdash; no tables, intentionally. Excellent drip coffee, curated music, and whisky available. Quietly radical atmosphere.</p>
+    <div class="spot-meta">
+      <span class="tag tag-cafe">Cafe</span>
+      <span class="spot-hours">Daily 10am&ndash;7pm</span>
+    </div>
+    <a class="spot-link" href="https://map.naver.com/v5/search/%EB%B3%B4%ED%9B%84%EB%B0%80%20%EC%84%B1%EC%88%98" target="_blank" rel="noopener">Naver Maps &#8599;</a>
+  </div>
+
+  <div class="cat-label">Food</div>
+
+  <div class="spot">
+    <div class="spot-top">
+      <div class="spot-name">Pizza Slice Seoul</div>
+      <div class="spot-rating">4.5</div>
+    </div>
+    <p class="spot-desc">NY-style pizza by the slice, right next to T Coffee in the same B1F. Mushroom &amp; cheese slice is the move. Perfect before or after browsing thisisneverthat upstairs.</p>
+    <div class="spot-meta">
+      <span class="tag tag-food">Food</span>
+      <span class="spot-hours">Daily 11am&ndash;9pm</span>
+    </div>
+    <a class="spot-link" href="https://map.naver.com/v5/search/Pizza%20Slice%20Seoul%20%EC%84%B1%EC%88%98" target="_blank" rel="noopener">Naver Maps &#8599;</a>
+  </div>
+
+  <div class="spot">
+    <div class="spot-top">
+      <div class="spot-name">Solsot (&#49556;&#49556;)</div>
+      <div class="spot-rating">3.9</div>
+    </div>
+    <p class="spot-desc">Stone pot rice restaurant with a big Seongsu following. Abalone, steak, and sea bream hotpot rice are the picks. Reserve via CatchTable to skip the queue.</p>
+    <div class="spot-meta">
+      <span class="tag tag-food">Korean</span>
+      <span class="spot-hours">Mon&ndash;Fri 11:30&ndash;3pm, 5&ndash;9pm &middot; Sat&ndash;Sun 11:30&ndash;9pm</span>
+    </div>
+    <a class="spot-link" href="https://map.naver.com/v5/search/%EC%86%94%EC%86%A5%20%EC%84%B1%EC%88%98" target="_blank" rel="noopener">Naver Maps &#8599;</a>
+  </div>
+
+  <div class="cat-label">Shopping &amp; Space</div>
+
+  <div class="spot">
+    <div class="spot-top">
+      <div class="spot-name">Kith Seoul</div>
+      <div class="spot-rating">4.1</div>
+    </div>
+    <p class="spot-desc">Kith's first Korea flagship &mdash; 4 floors, dark-wood interior, spiral staircase. Seoul-exclusive pieces available.</p>
+    <div class="spot-meta">
+      <span class="tag tag-shop">Shop</span>
+      <span class="spot-hours">Daily 11am&ndash;9pm</span>
+    </div>
+    <a class="spot-link" href="https://map.naver.com/v5/search/Kith%20%EC%84%9C%EC%9A%B8%20%EC%84%B1%EC%88%98" target="_blank" rel="noopener">Naver Maps &#8599;</a>
+  </div>
+
+  <div class="spot">
+    <div class="spot-top">
+      <div class="spot-name">Khakis Seongsu</div>
+      <div class="spot-rating">4.7</div>
+    </div>
+    <p class="spot-desc">Multi-brand select shop in the same building as T Coffee and Pizza Slice. Workwear, outdoor, and well-curated apparel. Also carries some Montbell.</p>
+    <div class="spot-meta">
+      <span class="tag tag-shop">Shop</span>
+      <span class="spot-hours">Daily 11am&ndash;8pm</span>
+    </div>
+    <a class="spot-link" href="https://map.naver.com/v5/search/%EC%B9%B4%ED%82%A4%EC%8A%A4%20%EC%84%B1%EC%88%98" target="_blank" rel="noopener">Naver Maps &#8599;</a>
+  </div>
+
+  <div class="cat-label">Bookstores</div>
+
+  <div class="spot">
+    <div class="spot-top">
+      <div class="spot-name">Separate Spaces</div>
+    </div>
+    <p class="spot-desc">Independent bookstore on the 3rd floor of a Euljiro building. Small, carefully curated &mdash; the kind of place you stay longer than expected.</p>
+    <div class="spot-meta">
+      <span class="tag tag-book">Books</span>
+      <span class="spot-hours">Tue&ndash;Sun 12&ndash;7pm &middot; Closed Mon</span>
+    </div>
+    <a class="spot-link" href="https://map.naver.com/v5/search/Separate%20Spaces%20%EC%9D%84%EC%A7%80%EB%A1%9C" target="_blank" rel="noopener">Naver Maps &#8599;</a>
+  </div>
+</section>
+
+<!-- ===================== HANNAM ===================== -->
+<section class="section" id="hannam">
+  <div class="area-header">
+    <span class="area-emoji">&#127836;</span>
+    <h2>Itaewon / Hannam</h2>
+  </div>
+
+  <div class="cat-label">Cafes</div>
+
+  <div class="spot">
+    <div class="spot-top">
+      <div class="spot-name">Maha Hannam (&#47560;&#54616;)</div>
+      <div class="spot-rating">4.7</div>
+    </div>
+    <p class="spot-desc">Tucked in a residential alley up the Hannam hill. Walk up 4 flights to find a fireplace, city views, and Korean artist works on the walls. A hidden gem worth the climb.</p>
+    <div class="spot-meta">
+      <span class="tag tag-cafe">Cafe</span>
+      <span class="spot-hours">Daily 12&ndash;9pm &middot; Fri&ndash;Sat until midnight</span>
+    </div>
+    <a class="spot-link" href="https://map.naver.com/v5/search/%EB%A7%88%ED%95%98%20%ED%95%9C%EB%82%A8" target="_blank" rel="noopener">Naver Maps &#8599;</a>
+  </div>
+
+  <div class="spot">
+    <div class="spot-top">
+      <div class="spot-name">Hannam Atelier</div>
+      <div class="spot-rating">4.4</div>
+    </div>
+    <p class="spot-desc">Relaxed Hannam cafe with outdoor seating. Black sesame latte + egg tart is the go-to combo.</p>
+    <div class="spot-meta">
+      <span class="tag tag-cafe">Cafe</span>
+      <span class="spot-hours">Daily 11am&ndash;10pm</span>
+    </div>
+    <a class="spot-link" href="https://map.naver.com/v5/search/%ED%95%9C%EB%82%A8%EC%95%84%ED%8B%80%EB%A6%AC%EC%97%90" target="_blank" rel="noopener">Naver Maps &#8599;</a>
+  </div>
+
+  <div class="spot">
+    <div class="spot-top">
+      <div class="spot-name">% Arabica Seoul Hannam</div>
+      <div class="spot-rating">4.6</div>
+    </div>
+    <p class="spot-desc">On the 2nd floor of Sounds Hannam cultural complex. Kyoto latte is the signature. Browse the magazine and merch selection while you're there.</p>
+    <div class="spot-meta">
+      <span class="tag tag-cafe">Cafe</span>
+      <span class="spot-hours">Daily 9am&ndash;7pm</span>
+    </div>
+    <a class="spot-link" href="https://map.naver.com/v5/search/%25%20Arabica%20%ED%95%9C%EB%82%A8" target="_blank" rel="noopener">Naver Maps &#8599;</a>
+  </div>
+
+  <div class="spot">
+    <div class="spot-top">
+      <div class="spot-name">Cafe Wild Duck (&#52852;&#54168; &#50752;&#51068;&#46300;&#45909;)</div>
+      <div class="spot-rating">4.3</div>
+    </div>
+    <p class="spot-desc">Quiet cafe in the basement of Low Classics Yaksu store. Croissants, coffee, and some Middle Eastern small plates.</p>
+    <div class="spot-meta">
+      <span class="tag tag-cafe">Cafe</span>
+      <span class="spot-hours">Daily 10:30am&ndash;6pm</span>
+    </div>
+    <a class="spot-link" href="https://map.naver.com/v5/search/%EC%B9%B4%ED%8E%98%20%EC%99%80%EC%9D%BC%EB%93%9C%EB%8D%95%20%EC%95%BD%EC%88%98" target="_blank" rel="noopener">Naver Maps &#8599;</a>
+  </div>
+
+  <div class="cat-label">Food</div>
+
+  <div class="spot">
+    <div class="spot-top">
+      <div class="spot-name">Parc Seoul (&#48736;&#47476;&#53356;)</div>
+      <div class="spot-rating">4.3</div>
+    </div>
+    <p class="spot-desc">Small, cozy Korean restaurant in Hannam with a homey, local feel. Set menus only &mdash; kimchi fried rice and braised pork stew are standouts. Worth the short queue.</p>
+    <div class="spot-meta">
+      <span class="tag tag-food">Korean</span>
+      <span class="spot-hours">Daily 11:30&ndash;3:30pm &middot; 5:30&ndash;9pm</span>
+    </div>
+    <a class="spot-link" href="https://map.naver.com/v5/search/%EB%B9%A0%EB%A5%B4%ED%81%AC%20%ED%95%9C%EB%82%A8" target="_blank" rel="noopener">Naver Maps &#8599;</a>
+  </div>
+
+  <div class="spot">
+    <div class="spot-top">
+      <div class="spot-name">Wild Duck &amp; Canteen</div>
+      <div class="spot-rating">4.3</div>
+    </div>
+    <p class="spot-desc">Dinner restaurant and bar beneath Low Classics Yaksu. Jazz, candles, impressive wine list, refined European plates. One of Seoul's most atmospheric evening spots.</p>
+    <div class="spot-meta">
+      <span class="tag tag-food">Dinner</span>
+      <span class="spot-hours">Mon&ndash;Thu 6pm&ndash;midnight &middot; Fri 6&ndash;2am &middot; Sat 5&ndash;2am</span>
+    </div>
+    <a class="spot-link" href="https://map.naver.com/v5/search/Wild%20Duck%20Canteen%20%ED%95%9C%EB%82%A8" target="_blank" rel="noopener">Naver Maps &#8599;</a>
+  </div>
+
+  <div class="spot">
+    <div class="spot-top">
+      <div class="spot-name">ItalyGuksi Hannam (&#51060;&#53468;&#47532;&#44397;&#49884;)</div>
+      <div class="spot-rating">4.9</div>
+    </div>
+    <p class="spot-desc">Gnocchi, abalone pasta &mdash; Korean-Italian crossover done properly. Reservation recommended.</p>
+    <div class="spot-meta">
+      <span class="tag tag-food">Fusion</span>
+      <span class="spot-hours">Daily 11:30am&ndash;9:30pm</span>
+    </div>
+    <a class="spot-link" href="https://map.naver.com/v5/search/%EC%9D%B4%ED%83%9C%EB%A6%AC%EA%B5%AD%EC%8B%9C%20%ED%95%9C%EB%82%A8" target="_blank" rel="noopener">Naver Maps &#8599;</a>
+  </div>
+
+  <div class="cat-label">Shopping &amp; Space</div>
+
+  <div class="spot">
+    <div class="spot-top">
+      <div class="spot-name">Stussy Seoul (&#46020;&#49328;)</div>
+      <div class="spot-rating">3.2</div>
+    </div>
+    <p class="spot-desc">Seoul chapter flagship in Dosan. Seoul-exclusive tees and sweaters &mdash; worth visiting for the limited pieces.</p>
+    <div class="spot-meta">
+      <span class="tag tag-shop">Shop</span>
+      <span class="spot-hours">Daily 11am&ndash;8pm</span>
+    </div>
+    <a class="spot-link" href="https://map.naver.com/v5/search/%EC%8A%A4%ED%88%AC%EC%8B%9C%20%EB%8F%84%EC%82%B0" target="_blank" rel="noopener">Naver Maps &#8599;</a>
+  </div>
+
+  <div class="spot">
+    <div class="spot-top">
+      <div class="spot-name">Noah Cityhouse (&#46020;&#49328;)</div>
+      <div class="spot-rating">5.0</div>
+    </div>
+    <p class="spot-desc">Noah's Seoul outpost with a full cafe inside. Store-exclusive pieces, tax refund available. One of the friendliest retail experiences in the city.</p>
+    <div class="spot-meta">
+      <span class="tag tag-shop">Shop</span>
+      <span class="spot-hours">Daily 11am&ndash;8pm</span>
+    </div>
+    <a class="spot-link" href="https://map.naver.com/v5/search/Noah%20Cityhouse%20%EB%8F%84%EC%82%B0" target="_blank" rel="noopener">Naver Maps &#8599;</a>
+  </div>
+
+  <div class="spot">
+    <div class="spot-top">
+      <div class="spot-name">SUNLOVE links Hannam</div>
+      <div class="spot-rating">5.0</div>
+    </div>
+    <p class="spot-desc">Underground select shop in Hannam. Clothes, hats, and accessories with a distinct edit. Staff are notably warm.</p>
+    <div class="spot-meta">
+      <span class="tag tag-shop">Shop</span>
+      <span class="spot-hours">Daily 12&ndash;8pm</span>
+    </div>
+    <a class="spot-link" href="https://map.naver.com/v5/search/Sunlove%20%ED%95%9C%EB%82%A8" target="_blank" rel="noopener">Naver Maps &#8599;</a>
+  </div>
+</section>
+
+<!-- ===================== BUKCHON ===================== -->
+<section class="section" id="bukchon">
+  <div class="area-header">
+    <span class="area-emoji">&#127983;</span>
+    <h2>Bukchon / Insadong / Seochon</h2>
+  </div>
+
+  <div class="cat-label">Cafes</div>
+
+  <div class="spot">
+    <div class="spot-top">
+      <div class="spot-name">KOTTON.SEOUL</div>
+      <div class="spot-rating">4.7</div>
+    </div>
+    <p class="spot-desc">Modern-meets-traditional cafe in an Insadong alley. Signature Kotton Coffee &mdash; hot espresso layered with cold cream &mdash; is one of the best cups in Seoul.</p>
+    <div class="spot-meta">
+      <span class="tag tag-cafe">Cafe</span>
+      <span class="spot-hours">Mon&ndash;Sat 9&ndash;7pm &middot; Sun 9&ndash;5:30pm</span>
+    </div>
+    <a class="spot-link" href="https://map.naver.com/v5/search/KOTTON%20%EC%9D%B8%EC%82%AC%EB%8F%99" target="_blank" rel="noopener">Naver Maps &#8599;</a>
+  </div>
+
+  <div class="spot">
+    <div class="spot-top">
+      <div class="spot-name">Cafe Onion Anguk</div>
+      <div class="spot-rating">4.2</div>
+    </div>
+    <p class="spot-desc">A hanok cafe between Gyeongbokgung and Changdeokgung. Coffee in the courtyard is one of those classic Seoul moments. Expect a queue.</p>
+    <div class="spot-meta">
+      <span class="tag tag-cafe">Cafe</span>
+      <span class="spot-hours">Mon&ndash;Fri 7am&ndash;10pm &middot; Sat&ndash;Sun 9am&ndash;10pm</span>
+    </div>
+    <a class="spot-link" href="https://map.naver.com/v5/search/%EC%B9%B4%ED%8E%98%EC%96%B4%EB%8B%88%EC%96%B8%20%EC%95%88%EA%B5%AD" target="_blank" rel="noopener">Naver Maps &#8599;</a>
+  </div>
+
+  <div class="spot">
+    <div class="spot-top">
+      <div class="spot-name">MK2</div>
+      <div class="spot-rating">3.9</div>
+    </div>
+    <p class="spot-desc">A Seochon neighbourhood institution &mdash; coffee, beer, wine, books, and music all in one small space. Been running for over 10 years. The kind of place that's impossible to leave quickly.</p>
+    <div class="spot-meta">
+      <span class="tag tag-cafe">Cafe / Bar</span>
+      <span class="spot-hours">Daily 12&ndash;10pm</span>
+    </div>
+    <a class="spot-link" href="https://map.naver.com/v5/search/MK2%20%EC%84%9C%EC%B4%8C" target="_blank" rel="noopener">Naver Maps &#8599;</a>
+  </div>
+
+  <div class="spot">
+    <div class="spot-top">
+      <div class="spot-name">Rooftop Cafe &mdash; Cueren Samcheong</div>
+    </div>
+    <p class="spot-desc">The rooftop space above the Cueren Samcheong flagship. Worth going up for the view over Bukchon alone. The building itself is beautifully designed.</p>
+    <div class="spot-meta">
+      <span class="tag tag-cafe">Cafe</span>
+      <span class="spot-hours">Daily 10:30am&ndash;8pm</span>
+    </div>
+    <a class="spot-link" href="https://map.naver.com/v5/search/%EC%BF%A0%EC%97%90%EB%A5%B8%20%EC%82%BC%EC%B2%AD" target="_blank" rel="noopener">Naver Maps &#8599;</a>
+  </div>
+
+  <div class="cat-label">Food</div>
+
+  <div class="spot">
+    <div class="spot-top">
+      <div class="spot-name">Bukchon Son-mandu (&#48513;&#52492;&#49552;&#47564;&#46160;)</div>
+      <div class="spot-rating">4.4</div>
+    </div>
+    <p class="spot-desc">Small mandu shop in an Insadong alley. Fried mandu + cold noodles is the classic order. Cash only &mdash; go at opening.</p>
+    <div class="spot-meta">
+      <span class="tag tag-food">Korean</span>
+      <span class="spot-hours">Daily 11am&ndash;7:30pm</span>
+    </div>
+    <a class="spot-link" href="https://map.naver.com/v5/search/%EB%B6%81%EC%B4%8C%EC%86%90%EB%A7%8C%EB%91%90" target="_blank" rel="noopener">Naver Maps &#8599;</a>
+  </div>
+
+  <div class="cat-label">Shopping &amp; Space</div>
+
+  <div class="spot">
+    <div class="spot-top">
+      <div class="spot-name">Halominium (&#54624;&#47196;&#48120;&#45700;)</div>
+    </div>
+    <p class="spot-desc">Seochon edit shop on the 2nd floor off Jahamun-ro. Curated clothing, objects, and accessories &mdash; small but worth hunting out.</p>
+    <div class="spot-meta">
+      <span class="tag tag-shop">Shop</span>
+      <span class="spot-hours">Daily 1&ndash;7pm</span>
+    </div>
+    <a class="spot-link" href="https://map.naver.com/v5/search/%ED%95%A0%EB%A1%9C%EB%AF%B8%EB%8A%84" target="_blank" rel="noopener">Naver Maps &#8599;</a>
+  </div>
+
+  <div class="cat-label">Bookstores</div>
+
+  <div class="spot">
+    <div class="spot-top">
+      <div class="spot-name">The Book Society</div>
+      <div class="spot-rating">4.4</div>
+    </div>
+    <p class="spot-desc">One of Seoul's best independent bookstores, tucked underground near Cheongun-dong. Art, design, philosophy, and independent publishing &mdash; strong English selection too.</p>
+    <div class="spot-meta">
+      <span class="tag tag-book">Books</span>
+      <span class="spot-hours">Tue&ndash;Sun 1&ndash;7pm &middot; Closed Mon</span>
+    </div>
+    <a class="spot-link" href="https://map.naver.com/v5/search/%EB%8D%94%EB%B6%81%EC%86%8C%EC%82%AC%EC%9D%B4%EC%96%B4%ED%8B%B0" target="_blank" rel="noopener">Naver Maps &#8599;</a>
+  </div>
+</section>
+
+<!-- ===================== HONGDAE ===================== -->
+<section class="section" id="hongdae">
+  <div class="area-header">
+    <span class="area-emoji">&#127928;</span>
+    <h2>Hongdae / Hapjeong / Gongdeok</h2>
+  </div>
+
+  <div class="cat-label">Food &amp; Bars</div>
+
+  <div class="spot">
+    <div class="spot-top">
+      <div class="spot-name">Eulmildae (&#51012;&#48128;&#45824;)</div>
+      <div class="spot-rating">4.2</div>
+    </div>
+    <p class="spot-desc">Seoul's most iconic spot for Pyongyang naengmyeon &mdash; subtle, clean bone broth with perfect-chew buckwheat noodles. A pilgrimage spot for cold noodle lovers. Always a queue, always worth it.</p>
+    <div class="spot-meta">
+      <span class="tag tag-food">Korean</span>
+      <span class="spot-hours">Daily 11am&ndash;10pm</span>
+    </div>
+    <a class="spot-link" href="https://map.naver.com/v5/search/%EC%9D%84%EB%B0%80%EB%8C%80%20%EA%B3%B5%EB%8D%95" target="_blank" rel="noopener">Naver Maps &#8599;</a>
+  </div>
+
+  <div class="spot">
+    <div class="spot-top">
+      <div class="spot-name">Ttotto (&#46608;&#46608;)</div>
+      <div class="spot-rating">4.6</div>
+    </div>
+    <p class="spot-desc">Hidden bar-restaurant by Hongjecheon stream in Yeonhui-dong. Oyster bossam reportedly the best in Seoul. Wide makgeolli selection for a long, relaxed evening.</p>
+    <div class="spot-meta">
+      <span class="tag tag-food">Korean / Bar</span>
+      <span class="spot-hours">Mon&ndash;Fri 5pm&ndash;midnight &middot; Sat 4pm&ndash;midnight &middot; Sun 4&ndash;11pm</span>
+    </div>
+    <a class="spot-link" href="https://map.naver.com/v5/search/%EB%98%90%EB%98%90%20%EC%97%B0%ED%9D%AC%EB%8F%99" target="_blank" rel="noopener">Naver Maps &#8599;</a>
+  </div>
+
+  <div class="spot">
+    <div class="spot-top">
+      <div class="spot-name">Sogeum-gwa Dasima (&#49548;&#44552;&#44284; &#45796;&#49884;&#47560;)</div>
+      <div class="spot-rating">4.4</div>
+    </div>
+    <p class="spot-desc">Japanese fusion izakaya in a Hongdae alley. Kelp-forward menu &mdash; herring roe konbu tofu, konbu pasta, handmade gyoza. Dim and cozy.</p>
+    <div class="spot-meta">
+      <span class="tag tag-food">Izakaya</span>
+      <span class="spot-hours">Mon&ndash;Sat 6pm&ndash;midnight &middot; Closed Sun</span>
+    </div>
+    <a class="spot-link" href="https://map.naver.com/v5/search/%EC%86%8C%EA%B8%88%EA%B3%BC%EB%8B%A4%EC%8B%9C%EB%A7%88%20%ED%99%8D%EB%8C%80" target="_blank" rel="noopener">Naver Maps &#8599;</a>
+  </div>
+
+  <div class="spot">
+    <div class="spot-top">
+      <div class="spot-name">Donghyu (&#46041;&#55092;)</div>
+      <div class="spot-rating">5.0</div>
+    </div>
+    <p class="spot-desc">A Hapjeong izakaya with a rotating daily menu. Signature katsuobushi rice &mdash; bonito shaved tableside. Exceptional grilled dishes and sake pairings.</p>
+    <div class="spot-meta">
+      <span class="tag tag-food">Izakaya</span>
+      <span class="spot-hours">Mon&ndash;Sat 6pm&ndash;midnight &middot; Closed Sun</span>
+    </div>
+    <a class="spot-link" href="https://map.naver.com/v5/search/%EB%8F%99%ED%9C%B4%20%ED%95%A9%EC%A0%95" target="_blank" rel="noopener">Naver Maps &#8599;</a>
+  </div>
+</section>
+
+<!-- ===================== DAY TRIPS ===================== -->
+<section class="section" id="daytrips">
+  <div class="area-header">
+    <span class="area-emoji">&#127807;</span>
+    <h2>Day Trips from Seoul</h2>
+  </div>
+
+  <div class="cat-label">Nature &amp; Hiking</div>
+
+  <div class="spot">
+    <div class="spot-top">
+      <div class="spot-name">Bukhansan National Park</div>
+      <div class="spot-rating">4.6</div>
+    </div>
+    <p class="spot-desc">Seoul's backyard mountain, reachable by subway. Trails from easy walks to the challenging Baekundae summit with panoramic city views. One of the most visited urban national parks in the world.</p>
+    <div class="spot-meta">
+      <span class="tag tag-nature">Hiking</span>
+      <span class="spot-hours">Daily 4am&ndash;5pm</span>
+    </div>
+    <a class="spot-link" href="https://map.naver.com/v5/search/%EB%B6%81%ED%95%9C%EC%82%B0%EA%B5%AD%EB%A6%BD%EA%B3%B5%EC%9B%90" target="_blank" rel="noopener">Naver Maps &#8599;</a>
+  </div>
+
+  <div class="spot">
+    <div class="spot-top">
+      <div class="spot-name">Achasan (&#50500;&#52264;&#49328;)</div>
+      <div class="spot-rating">4.4</div>
+    </div>
+    <p class="spot-desc">Quick and rewarding hike from eastern Seoul. Summit in ~50 minutes with Han River views along the way. Can be linked with Yongmasan for a longer ridge walk.</p>
+    <div class="spot-meta">
+      <span class="tag tag-nature">Hiking</span>
+    </div>
+    <a class="spot-link" href="https://map.naver.com/v5/search/%EC%95%84%EC%B0%A8%EC%82%B0" target="_blank" rel="noopener">Naver Maps &#8599;</a>
+  </div>
+
+  <div class="spot">
+    <div class="spot-top">
+      <div class="spot-name">dekad park (&#45936;&#52992;&#46300; &#54028;&#53356;)</div>
+      <div class="spot-rating">5.0</div>
+    </div>
+    <p class="spot-desc">Cozy cafe right at the entrance of Achasan &mdash; the perfect pre or post-hike stop. Opens early at 8am. A quiet, well-designed spot that doesn't feel like a typical trail cafe.</p>
+    <div class="spot-meta">
+      <span class="tag tag-cafe">Cafe</span>
+      <span class="spot-hours">Wed&ndash;Sun 8am&ndash;4pm &middot; Closed Mon&ndash;Tue</span>
+    </div>
+    <a class="spot-link" href="https://map.naver.com/v5/search/%EB%8D%B0%EC%BC%80%EB%93%9C%ED%8C%8C%ED%81%AC%20%EC%95%84%EC%B0%A8%EC%82%B0" target="_blank" rel="noopener">Naver Maps &#8599;</a>
+  </div>
+
+  <div class="spot">
+    <div class="spot-top">
+      <div class="spot-name">Nami Island (&#45224;&#51060;&#49452;)</div>
+      <div class="spot-rating">4.4</div>
+    </div>
+    <p class="spot-desc">A river island in Gapyeong, ~1.5 hours from Seoul. Famous tree-lined paths &mdash; stunning in autumn leaves and magical in winter snow. Short ferry ride to the island.</p>
+    <div class="spot-meta">
+      <span class="tag tag-nature">Day Trip</span>
+      <span class="spot-hours">Daily 8am&ndash;9pm</span>
+    </div>
+    <a class="spot-link" href="https://map.naver.com/v5/search/%EB%82%A8%EC%9D%B4%EC%84%AC" target="_blank" rel="noopener">Naver Maps &#8599;</a>
+  </div>
+
+  <div class="cat-label">History &amp; Culture</div>
+
+  <div class="spot">
+    <div class="spot-top">
+      <div class="spot-name">Suwon Hwaseong Fortress</div>
+      <div class="spot-rating">4.6</div>
+    </div>
+    <p class="spot-desc">UNESCO World Heritage site, ~1 hour south by subway. Beautifully preserved 18th-century fortress wall with great food and cafes inside the old city.</p>
+    <div class="spot-meta">
+      <span class="tag tag-nature">Culture</span>
+      <span class="spot-hours">Open 24 hours</span>
+    </div>
+    <a class="spot-link" href="https://map.naver.com/v5/search/%EC%88%98%EC%9B%90%ED%99%94%EC%84%B1" target="_blank" rel="noopener">Naver Maps &#8599;</a>
+  </div>
+
+  <div class="spot">
+    <div class="spot-top">
+      <div class="spot-name">Incheon Chinatown + Open Port Area</div>
+      <div class="spot-rating">4.0</div>
+    </div>
+    <p class="spot-desc">Korea's only Chinatown, straight from Incheon station. Walk through the Open Port historic district to Jayu Park. Great for jjajangmyeon and a relaxed half-day wander.</p>
+    <div class="spot-meta">
+      <span class="tag tag-nature">Culture</span>
+    </div>
+    <a class="spot-link" href="https://map.naver.com/v5/search/%EC%9D%B8%EC%B2%9C%20%EC%B0%A8%EC%9D%B4%EB%82%98%ED%83%80%EC%9A%B4" target="_blank" rel="noopener">Naver Maps &#8599;</a>
+  </div>
+
+  <div class="cat-label">Thermal Baths</div>
+
+  <div class="spot">
+    <div class="spot-top">
+      <div class="spot-name">Onyang Hot Springs (&#50728;&#50577;&#50728;&#52380;)</div>
+    </div>
+    <p class="spot-desc">One of Korea's oldest hot spring towns, ~1.5 hours south by train. Soft mineral water known for skin benefits. Good for a slow day &mdash; soak, eat, wander. Stay overnight or do it as a long day trip.</p>
+    <div class="spot-meta">
+      <span class="tag tag-nature">Hot Springs</span>
+      <span class="spot-hours">Asan, Chungcheongnam-do</span>
+    </div>
+    <a class="spot-link" href="https://map.naver.com/v5/search/%EC%98%A8%EC%96%91%EC%98%A8%EC%B2%9C" target="_blank" rel="noopener">Naver Maps &#8599;</a>
+  </div>
+
+  <div class="tips-box">
+    <h3>Tips</h3>
+    <ul>
+      <li>T Coffee + Pizza Slice + Khakis + thisisneverthat are all in the same Seongsu building &mdash; easy half-day loop</li>
+      <li>Wild Duck &amp; Canteen opens at 6pm &mdash; weekend reservation strongly recommended</li>
+      <li>Donghyu and Sogeum-gwa Dasima: book via Naver or arrive right at opening</li>
+      <li>dekad park is only open Wed&ndash;Sun &mdash; plan your Achasan hike accordingly</li>
+      <li>Naver Maps is far more accurate than Google in Korea &mdash; download before you go</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  Seoul &mdash; A Local's Guide &middot; 2025
+</footer>
+
+</div><!-- /app-content -->
+
+<!-- Back to top button -->
+<button class="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">&#8593;</button>
+
+<script>
+  // Tab navigation
+  function show(id) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    event.target.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    // Re-trigger scroll reveal for new section
+    requestAnimationFrame(() => revealSpots());
+  }
+
+  function showHome(e) {
+    e.preventDefault();
+    show('seongsu');
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    document.querySelector('.nav-btn').classList.add('active');
+  }
+
+  // Scroll-reveal animation
+  function revealSpots() {
+    const spots = document.querySelectorAll('.spot, .tips-box');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+    spots.forEach(spot => {
+      if (!spot.classList.contains('visible')) {
+        observer.observe(spot);
+      }
+    });
+  }
+
+  // Back-to-top button
+  window.addEventListener('scroll', () => {
+    const btn = document.querySelector('.back-to-top');
+    if (window.scrollY > 400) {
+      btn.classList.add('show');
+    } else {
+      btn.classList.remove('show');
+    }
+  }, { passive: true });
+
+  // Splash screen
+  function dismissSplash() {
+    const splash = document.getElementById('splash');
+    const appContent = document.getElementById('appContent');
+    splash.classList.add('fade-out');
+    appContent.classList.add('revealed');
+    // Remove splash from DOM after animation
+    setTimeout(() => {
+      splash.style.display = 'none';
+    }, 750);
+  }
+
+  // Auto-dismiss after logo animation completes (~2.2s total)
+  setTimeout(dismissSplash, 2200);
+
+  // Init
+  document.addEventListener('DOMContentLoaded', revealSpots);
+</script>
+</body>
+</html>
